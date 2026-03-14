@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oscar Vault Pro</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="authScreen" class="loginScreen">
+<h1>Oscar Vault</h1>
+<input type="password" id="password" placeholder="Enter Password">
+<button onclick="login()">Enter</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+<aside class="sidebar">
+<div class="profile">
+<img id="profileImage" src="" alt="Profile Picture">
+<h3 id="usernameDisplay">Oscar</h3>
+</div>
+<h2>Menu</h2>
+<ul>
+<li onclick="showSection('dashboard')">Dashboard</li>
+<li onclick="showSection('diary')">Diary</li>
+<li onclick="showSection('calendar')">Calendar</li>
+<li onclick="showSection('timeline')">Timeline</li>
+<li onclick="showSection('memories')">Memories</li>
+<li onclick="showSection('music')">Music</li>
+<li onclick="createNewFolder()">New Folder</li>
+<li><strong>Folders</strong></li>
+<ul id="folderTree"></ul>
+</ul>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section active">
+<h2>Dashboard</h2>
+<div class="quoteBox"><h3>Daily Motivation</h3><p id="quote"></p></div>
+<div class="uploadArea" id="uploadArea">
+<p>Drag & Drop files here or click the cards</p>
+<div class="grid">
+<div class="card" onclick="triggerUpload('photo')"><div class="icon">📸</div><p>Upload Photo</p></div>
+<div class="card" onclick="triggerUpload('music')"><div class="icon">🎧</div><p>Upload Music</p></div>
+<div class="card" onclick="triggerUpload('doc')"><div class="icon">📄</div><p>Upload Document</p></div>
+<div class="card" onclick="showSection('timeline')"><div class="icon">⏳</div><p>Timeline</p></div>
+</div>
+<input type="file" id="fileInput" style="display:none" multiple>
+</div>
+</section>
+
+<!-- DIARY -->
+<section id="diary" class="section">
+<h2>Diary Entry</h2>
+<textarea id="diaryText" placeholder="How do you feel today?"></textarea>
+<button onclick="saveDiary()">Save Entry</button>
+<div id="diaryList"></div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar" class="section">
+<h2>Calendar Diary</h2>
+<input type="date" id="calendarDate">
+<textarea id="calendarText" placeholder="Write your thoughts..."></textarea>
+<button onclick="saveCalendar()">Save</button>
+<div id="calendarEntries"></div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="section">
+<h2>Memory Timeline</h2>
+<div id="timelineContainer"></div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="section">
+<h2>Uploaded Memories</h2>
+<div id="memoryList"></div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="section">
+<h2>Music Player</h2>
+<input type="file" id="musicUpload" multiple>
+<div id="musicList"></div>
+</section>
+
+<!-- Notifications -->
+<div id="notifications"></div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
